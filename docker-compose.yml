@@ -2,10 +2,11 @@ version: '3.9'
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+    # 🎯 NEW: This instruction tells Docker Compose to PULL the pre-built, custom image
+    # directly from your private GCP Artifact Registry instead of building it locally.
+    image: us-central1-docker.pkg.dev/savvy-kit-449406-q9/laravel-repo/laravel-app:latest
     container_name: laravel-app
+    # The volume is kept to share the code with Nginx and for static assets/local testing.
     volumes:
       - .:/var/www/html
     networks:
