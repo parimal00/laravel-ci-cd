@@ -51,7 +51,7 @@ jobs:
             cd /path/to/your/laravel/app # Navigate to your docker-compose file location
             
             # Authenticates Docker on the VM using its local credentials
-            gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+            gcloud auth configure-docker us-central1-docker.pkg.dev 
             
             # Pulls the newest image from the registry
             docker compose pull app
